@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login • Study Bridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <main class="container">
+      <section class="card" aria-labelledby="login-title">
+        <header class="card__header">
+          <div class="logo" aria-hidden="true">SB</div>
+          <h1 id="login-title" class="card__title">Welcome back</h1>
+          <p class="card__subtitle">Log in to continue to Study Bridge</p>
+        </header>
+
+        <form id="loginForm" class="form" autocomplete="on" novalidate>
+          <div class="form__field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" required />
+            <p class="form__error" id="emailError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="password">Password</label>
+            <div class="password__wrap">
+              <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+              <button type="button" class="btn btn--ghost btn--icon" id="togglePassword" aria-label="Show password">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Z" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+            </div>
+            <p class="form__error" id="passwordError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="form__meta">
+            <label class="checkbox">
+              <input type="checkbox" id="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="link">Forgot password?</a>
+          </div>
+
+          <button class="btn btn--primary" type="submit" id="submitBtn">
+            <span class="btn__content">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn__label">Log in</span>
+            </span>
+          </button>
+        </form>
+
+        <footer class="card__footer">
+          <p>New here? <a class="link" href="#">Create an account</a></p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Success Dialog -->
+    <dialog id="successDialog" class="dialog">
+      <div class="dialog__content">
+        <div class="success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5" opacity="0.25"/>
+            <path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="dialog__title">Logged in successfully</h2>
+        <p class="dialog__message">Welcome back! You have been authenticated.</p>
+        <div class="dialog__actions">
+          <button class="btn btn--primary" id="closeDialogBtn">Continue</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
